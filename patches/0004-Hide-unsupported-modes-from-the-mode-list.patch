@@ -1,0 +1,50 @@
+From a4079167d8ec1f661c6fc0447c5a24af27ec0ca8 Mon Sep 17 00:00:00 2001
+From: wowodymyr <wowodymyr@localhost>
+Date: Mon, 7 Dec 2026 15:22:15 +0200
+Subject: [PATCH] Hide unsupported modes from the mode list
+
+Short video (MiLive 183), vlog (179, more-entry 209), slow motion (172),
+time lapse (FastMotion 169), AI watermark (205) and clone (185, more-entry
+210) are skipped in ComponentModuleList.initItems(). Inline sparse-switch
+because classes.dex has no room for another method.
+---
+ .../data/data/global/ComponentModuleList.smali   | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/smali/com/android/camera/data/data/global/ComponentModuleList.smali b/smali/com/android/camera/data/data/global/ComponentModuleList.smali
+index 702b1617..dd5ddff6 100644
+--- a/smali/com/android/camera/data/data/global/ComponentModuleList.smali
++++ b/smali/com/android/camera/data/data/global/ComponentModuleList.smali
+@@ -442,6 +442,9 @@
+ 
+     move-result v3
+ 
++    # Skip modes we don't ship (no new method: classes.dex is at the 64K limit)
++    sparse-switch v3, :sswitch_data_hidden_modes
++
+     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+ 
+     move-result-object v3
+@@ -709,6 +712,19 @@
+     monitor-exit p0
+ 
+     throw v0
++
++    # short video (MiLive), vlog, slow motion, time lapse, AI watermark, clone
++    :sswitch_data_hidden_modes
++    .sparse-switch
++        0xa9 -> :cond_0
++        0xac -> :cond_0
++        0xb3 -> :cond_0
++        0xb7 -> :cond_0
++        0xb9 -> :cond_0
++        0xcd -> :cond_0
++        0xd1 -> :cond_0
++        0xd2 -> :cond_0
++    .end sparse-switch
+ .end method
+ 
+ 
+-- 
+2.53.0
+
