@@ -1,8 +1,7 @@
 # Google Lens
 ro.com.google.lens.oem_camera_package=com.android.camera
 
-# Framework allowlists
-persist.vendor.camera.privapp.list=com.android.camera
-
 # MiuiCamera
+# Global variant: skips the CN CTA dialog that needs MIUI SecurityCenter
+ro.product.mod_device=gauguin_global
 ro.miui.notch=1

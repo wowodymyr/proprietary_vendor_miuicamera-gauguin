@@ -27,7 +27,8 @@ PRODUCT_COPY_FILES += \
     $(MIUICAMERA_PATH)/configs/miuicamera-hiddenapi-package-allowlist.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/miuicamera-hiddenapi-package-allowlist.xml
 
 PRODUCT_PACKAGES += \
-    MiuiCamera
+    MiuiCamera \
+    MiuiProviderStub
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \

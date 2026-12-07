@@ -1,0 +1,13 @@
+// Empty stand-ins for MIUI content providers MiuiCamera talks to. ContentService throws
+// SecurityException on registerContentObserver() for an unknown authority, which kills
+// CameraAppImpl.attachBaseContext (PerfspySettings watches CloudSettings).
+android_app {
+    name: "MiuiProviderStub",
+    srcs: ["src/**/*.java"],
+    certificate: "platform",
+    platform_apis: true,
+    system_ext_specific: true,
+    optimize: {
+        enabled: false,
+    },
+}

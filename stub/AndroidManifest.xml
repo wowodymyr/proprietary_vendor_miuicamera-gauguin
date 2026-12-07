@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.lineageos.miuistub">
+
+    <application android:label="MIUI provider stub" android:persistent="false"
+        android:hasCode="true" android:allowBackup="false">
+        <provider android:name=".EmptyProvider"
+            android:authorities="com.android.settings.cloud.CloudSettings;com.miui.maintenancemode.model.MaintenanceModeProvider"
+            android:exported="true"
+            android:directBootAware="true" />
+    </application>
+</manifest>
