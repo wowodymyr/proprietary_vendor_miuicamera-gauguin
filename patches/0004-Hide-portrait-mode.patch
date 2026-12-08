@@ -1,0 +1,35 @@
+From 85a3c321bead855316a77a0389b34d443f84ad25 Mon Sep 17 00:00:00 2001
+From: wowodymyr <wowodymyr@localhost>
+Date: Tue, 8 Dec 2026 17:38:24 +0200
+Subject: [PATCH 4/5] Hide portrait mode
+
+Portrait preview crashes the camera provider: libmibokeh_712.so can't
+build its OpenCL colour lookup program with the V@0676.77 Adreno
+compiler, and portrait captures are rejected by the HAL anyway
+(no feature graph for the request). Report the mode as unsupported.
+---
+ .../features/mode/portrait/PortraitModuleEntry.smali      | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/smali/com/android/camera/features/mode/portrait/PortraitModuleEntry.smali b/smali/com/android/camera/features/mode/portrait/PortraitModuleEntry.smali
+index 06d2423f..772249c7 100644
+--- a/smali/com/android/camera/features/mode/portrait/PortraitModuleEntry.smali
++++ b/smali/com/android/camera/features/mode/portrait/PortraitModuleEntry.smali
+@@ -116,7 +116,13 @@
+ .end method
+ 
+ .method public support()Z
+-    .locals 0
++    .locals 1
++
++    # Portrait crashes the camera provider (OpenCL LUT build in libmibokeh)
++    # and its captures are rejected by the HAL
++    const/4 v0, 0x0
++
++    return v0
+ 
+     .line 1
+     invoke-static {}, LOooO0O0/OooO0Oo/OooO00o/OooO00o;->o0OOOo0O()LOooO0O0/OooO0Oo/OooO00o/OooO00o;
+-- 
+2.53.0
+

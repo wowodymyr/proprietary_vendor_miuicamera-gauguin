@@ -5,4 +5,6 @@ system/lib64/libcamera_algoup_jni.xiaomi.so
 system/lib64/libcamera_jpegutil_jni.xiaomi.so
 system/lib64/libcamera_mianode_jni.xiaomi.so
 system/lib64/libmiuiblur.so
+# MiuiCamera 4.5.003090.0 from HyperOS OS1.0.3.0.TKCMIXM (gauguin has no HyperOS
+# release), taken from https://github.com/Positron-B/vendor_xiaomi_miuicamera
 system/priv-app/MiuiCamera/MiuiCamera.apk;OVERRIDES=Aperture
