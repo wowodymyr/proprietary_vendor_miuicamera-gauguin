@@ -1,7 +1,7 @@
-From 39faced68c7c7af6e550ae82e4b8da673c2b752a Mon Sep 17 00:00:00 2001
+From 03018e02166f07251cda8dfdbee07e05b1b90217 Mon Sep 17 00:00:00 2001
 From: wowodymyr <wowodymyr@localhost>
 Date: Tue, 8 Dec 2026 17:38:24 +0200
-Subject: [PATCH 5/5] Use the classic Google Camera launcher icon
+Subject: [PATCH] Use the classic Google Camera launcher icon
 
 White adaptive icon background with the classic Google Camera glyph
 as a vector foreground.
@@ -13,7 +13,7 @@ as a vector foreground.
 
 diff --git a/res/drawable/ic_launcher_gcam_fg.xml b/res/drawable/ic_launcher_gcam_fg.xml
 new file mode 100644
-index 00000000..6cce6cca
+index 00000000..7f8b4c54
 --- /dev/null
 +++ b/res/drawable/ic_launcher_gcam_fg.xml
 @@ -0,0 +1,26 @@
@@ -25,10 +25,10 @@ index 00000000..6cce6cca
 +    android:viewportWidth="108"
 +    android:viewportHeight="108">
 +    <group
-+        android:scaleX="0.0052472"
-+        android:scaleY="0.0052472"
-+        android:translateX="25.1403"
-+        android:translateY="28.5510">
++        android:scaleX="0.0047427"
++        android:scaleY="0.0047427"
++        android:translateX="27.9152"
++        android:translateY="30.9980">
 +        <path
 +            android:fillColor="#FF565656"
 +            android:pathData="m1130 9309c-256-67-461-258-554-516l-31-88v-6330l31-88c93-260 299-451 558-517 77-19 109-20 966-20h886l650-671c387-400 664-678 686-690 36-18 73-19 1171-19h1134l41 23c26 14 278 268 683 689l642 668h897c867 0 899 1 976 20 259 66 465 257 558 517l31 88v6330l-31 88c-93 260-299 451-558 517-79 20-96 20-4370 19-4231 0-4292 0-4366-20z" />
